@@ -65,7 +65,7 @@ describe('queryNearestWaterBody', () => {
     });
     expect(mocks.queryStreams).toHaveBeenCalledWith(
       expect.objectContaining({
-        distance: 5280,
+        distance: 26400,
         geometry: point,
         outFields: ['ComID', 'GNIS_Name'],
         returnGeometry: true,
