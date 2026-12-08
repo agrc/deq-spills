@@ -132,7 +132,7 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
           legendEnabled: false,
         });
         const lakes = new FeatureLayer({
-          url: config.URL.majorLakes,
+          url: config.URL.lakesFeatureLayer,
           outFields: ['Permanent_Identifier', 'GNIS_Name'],
           renderer: {
             type: 'simple',
