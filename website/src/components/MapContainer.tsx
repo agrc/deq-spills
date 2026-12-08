@@ -116,7 +116,7 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
       if (waterbodyEnabled) {
         const streams = new FeatureLayer({
           url: config.URL.streamsFeatureLayer,
-          outFields: ['ComID', 'GNIS_Name'],
+          outFields: ['Permanent_Identifier', 'GNIS_Name'],
           renderer: {
             type: 'simple',
             symbol: {
