@@ -32,7 +32,6 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
   const [selectorOptions, setSelectorOptions] = useState<LayerSelectorProps | null>(null);
   const [waterbodyLayers, setWaterbodyLayers] = useState<{
     streams: FeatureLayer;
-    rivers: FeatureLayer;
     lakes: FeatureLayer;
   } | null>(null);
   const [waterbodyLayerStatus, setWaterbodyLayerStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -41,7 +40,6 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
   const { isPending: isWaterbodySearchPending } = useWaterbody(
     mapView.current,
     waterbodyLayers?.streams ?? null,
-    waterbodyLayers?.rivers ?? null,
     waterbodyLayers?.lakes ?? null,
   );
   const [flowPathExtent, setFlowPathExtent] = useState<{ extent: __esri.Extent | null; isPending: boolean }>({
@@ -117,7 +115,7 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
 
       if (waterbodyEnabled) {
         const streams = new FeatureLayer({
-          url: config.URL.majorStreams,
+          url: config.URL.streamsFeatureLayer,
           outFields: ['ComID', 'GNIS_Name'],
           renderer: {
             type: 'simple',
@@ -150,29 +148,11 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
           legendEnabled: false,
         });
 
-        const rivers = new FeatureLayer({
-          url: config.URL.majorRivers,
-          outFields: ['COM_ID', 'NAME'],
-          renderer: {
-            type: 'simple',
-            symbol: {
-              type: 'simple-fill',
-              color: WATERBODY_COLOR,
-              outline: {
-                color: WATERBODY_COLOR,
-                width: 4,
-              },
-            },
-          },
-          definitionExpression: '1=0', // start with no features
-          legendEnabled: false,
-        });
-
-        mapView.current!.map!.addMany([streams, rivers, lakes]);
-        void Promise.all([streams.when(), rivers.when(), lakes.when()])
+        mapView.current!.map!.addMany([streams, lakes]);
+        void Promise.all([streams.when(), lakes.when()])
           .then(() => {
             if (isCurrent) {
-              setWaterbodyLayers({ streams, rivers, lakes });
+              setWaterbodyLayers({ streams, lakes });
               setWaterbodyLayerStatus('ready');
             }
           })
@@ -228,8 +208,8 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
             label: 'Streams',
             function: () =>
               new FeatureLayer({
-                url: config.URL.majorStreams,
-                outFields: ['ComID', 'GNIS_Name'],
+                url: config.URL.streamsFeatureLayer,
+                outFields: ['Permanent_Identifier', 'GNIS_Name'],
                 labelingInfo: [
                   {
                     labelExpressionInfo: {
@@ -241,15 +221,15 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
               }),
           },
           {
-            label: 'Rivers',
+            label: 'Lakes',
             function: () =>
               new FeatureLayer({
-                url: config.URL.majorRivers,
-                outFields: ['COM_ID', 'NAME'],
+                url: config.URL.lakesFeatureLayer,
+                outFields: ['Permanent_Identifier', 'GNIS_Name'],
                 labelingInfo: [
                   {
                     labelExpressionInfo: {
-                      expression: '$feature.NAME',
+                      expression: '$feature.GNIS_Name',
                     },
                     minScale: 200000,
                   },
@@ -303,22 +283,12 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
 
     const waterbodyId = data.NEAREST_WATERBODY_ID ?? null;
     const [type, id] = waterbodyId?.split(':') ?? [];
-    const streamsWhere = type === 'stream' ? `ComID = ${id}` : '1=0';
-    const riversWhere = type === 'river' ? `COM_ID = ${id}` : '1=0';
+    const streamsWhere = type === 'stream' ? `Permanent_Identifier = '${id}'` : '1=0';
     const lakesWhere = type === 'lake' ? `Permanent_Identifier = '${id}'` : '1=0';
 
     waterbodyLayers.streams.definitionExpression = streamsWhere;
-    waterbodyLayers.rivers.definitionExpression = riversWhere;
     waterbodyLayers.lakes.definitionExpression = lakesWhere;
-
-    const layer =
-      type === 'stream'
-        ? waterbodyLayers.streams
-        : type === 'river'
-          ? waterbodyLayers.rivers
-          : type === 'lake'
-            ? waterbodyLayers.lakes
-            : null;
+    const layer = type === 'stream' ? waterbodyLayers.streams : type === 'lake' ? waterbodyLayers.lakes : null;
     if (!layer) {
       setWaterbodyExtent({ id: waterbodyId, extent: null });
 
@@ -326,11 +296,7 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
     }
 
     let isCurrent = true;
-    queryLayerExtent(
-      layer,
-      type === 'stream' ? streamsWhere : type === 'river' ? riversWhere : lakesWhere,
-      mapView.current.spatialReference,
-    )
+    queryLayerExtent(layer, type === 'stream' ? streamsWhere : lakesWhere, mapView.current.spatialReference)
       .catch((error) => {
         console.error('Error querying nearest waterbody extent:', error);
 

@@ -19,7 +19,7 @@ async function queryStreams(
     distance: searchDistanceInFeet,
     units: 'feet',
     returnGeometry: true,
-    outFields: ['ComID', 'GNIS_Name'],
+    outFields: ['Permanent_Identifier', 'GNIS_Name'],
     where: '1=1',
   });
 
@@ -29,30 +29,8 @@ async function queryStreams(
         unit: 'feet',
       }),
     ),
-    id: `stream:${feature.attributes.ComID}`,
+    id: `stream:${feature.attributes.Permanent_Identifier}`,
     name: feature.attributes.GNIS_Name ?? null,
-  }));
-}
-
-async function queryRivers(point: __esri.Point, riversFeatureLayer: __esri.FeatureLayer): Promise<NearestWaterBody[]> {
-  const result = await riversFeatureLayer.queryFeatures({
-    geometry: point,
-    spatialRelationship: 'intersects',
-    distance: searchDistanceInFeet,
-    units: 'feet',
-    returnGeometry: true,
-    outFields: ['COM_ID', 'NAME'],
-    where: '1=1',
-  });
-
-  return result.features.map((feature) => ({
-    distanceInFeet: Math.round(
-      geodeticDistanceOperator.execute(point, feature.geometry!, {
-        unit: 'feet',
-      }),
-    ),
-    id: `river:${feature.attributes.COM_ID}`,
-    name: feature.attributes.NAME ?? null,
   }));
 }
 
@@ -81,20 +59,18 @@ async function queryLakes(point: __esri.Point, lakesFeatureLayer: __esri.Feature
 export async function queryNearestWaterBody(
   point: __esri.Point,
   streamsFeatureLayer: __esri.FeatureLayer,
-  riversFeatureLayer: __esri.FeatureLayer,
   lakesFeatureLayer: __esri.FeatureLayer,
 ): Promise<NearestWaterBody | null> {
   if (!geodeticDistanceOperator.isLoaded()) {
     await geodeticDistanceOperator.load();
   }
 
-  const [streamCandidates, riverCandidates, lakeCandidates] = await Promise.all([
+  const [streamCandidates, lakeCandidates] = await Promise.all([
     queryStreams(point, streamsFeatureLayer),
-    queryRivers(point, riversFeatureLayer),
     queryLakes(point, lakesFeatureLayer),
   ]);
 
-  const candidates = [...streamCandidates, ...riverCandidates, ...lakeCandidates];
+  const candidates = [...streamCandidates, ...lakeCandidates];
 
   if (candidates.length === 0) {
     return null;
