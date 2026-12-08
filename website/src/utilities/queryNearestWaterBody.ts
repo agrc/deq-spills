@@ -6,7 +6,8 @@ export type NearestWaterBody = {
   name: string | null;
 };
 
-const searchDistanceInFeet = 5280;
+// 5 miles
+const searchDistanceInFeet = 26400;
 
 async function queryStreams(
   point: __esri.Point,
