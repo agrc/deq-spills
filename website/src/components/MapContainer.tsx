@@ -283,7 +283,7 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
 
     const waterbodyId = data.NEAREST_WATERBODY_ID ?? null;
     const [type, id] = waterbodyId?.split(':') ?? [];
-    const streamsWhere = type === 'stream' ? `Permanent_Identifier = '${id}'` : '1=0';
+const streamsWhere = type === 'stream' ? `Permanent_Identifier = '${id?.replaceAll("'", "''")}'` : '1=0';
     const lakesWhere = type === 'lake' ? `Permanent_Identifier = '${id}'` : '1=0';
 
     waterbodyLayers.streams.definitionExpression = streamsWhere;
