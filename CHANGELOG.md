@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.2.0-rc.1](https://github.com/agrc/deq-spills/compare/v3.1.8-rc.2...v3.2.0-rc.1) (2026-12-09)
+
+
+### Features
+
+* pagination ([a77f437](https://github.com/agrc/deq-spills/commit/a77f4375360eb388d640b1b2362a5c61021ced0a))
+* swap river/stream layer for NHD comprehensive database ([657a220](https://github.com/agrc/deq-spills/commit/657a22040980df0e21563e4372f9d85828d81a20))
+* switch search distance ([ea0af49](https://github.com/agrc/deq-spills/commit/ea0af499373f30024f55d124db11d2865129357b))
+
+
+### Bug Fixes
+
+* escape quotes to sanitize data inputs ([8f862ab](https://github.com/agrc/deq-spills/commit/8f862abdfd7165330b69241e577babc068930dcb))
+* sanitize inputs ([9bc8d27](https://github.com/agrc/deq-spills/commit/9bc8d27aa5418e082a7983d0422b0a2f0b0c3bd9))
+
 ## [3.1.8-rc.2](https://github.com/agrc/deq-spills/compare/v3.1.8-rc.1...v3.1.8-rc.2) (2026-11-25)
 
 
