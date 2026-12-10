@@ -2,7 +2,7 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import EsriMap from '@arcgis/core/Map';
 import MapView from '@arcgis/core/views/MapView';
 import Legend from '@arcgis/core/widgets/Legend';
-import { LayerSelector, type LayerSelectorProps } from '@ugrc/utah-design-system';
+import { LayerSelector, Spinner, type LayerSelectorProps } from '@ugrc/utah-design-system';
 import { useEffect, useRef, useState } from 'react';
 
 import * as reactiveUtils from '@arcgis/core/core/reactiveUtils';
@@ -406,8 +406,15 @@ export default function MapContainer({ isEmbedded, isReadOnly, flowPathEnabled, 
   }, [data.ID, data.UTM_X, data.UTM_Y, flowPathFeatureLayer]);
 
   return (
-    <div ref={mapNode} className="flex-1">
-      {selectorOptions ? <LayerSelector {...selectorOptions}></LayerSelector> : null}
+    <div className="relative flex-1">
+      <div ref={mapNode} className="absolute inset-0">
+        {selectorOptions ? <LayerSelector {...selectorOptions} /> : null}
+      </div>
+      {isWaterbodySearchPending && (
+        <span className="absolute right-5 top-14 z-10 size-6 bg-white text-black">
+          <Spinner />
+        </span>
+      )}
     </div>
   );
 }
