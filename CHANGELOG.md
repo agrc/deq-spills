@@ -5,7 +5,7 @@
 
 ### Features
 
-* spinner ([8c26fc7](https://github.com/agrc/deq-spills/commit/8c26fc751bebd0471e4caf2ba0775b23462b1afb))
+* busybar ([8c26fc7](https://github.com/agrc/deq-spills/commit/8c26fc751bebd0471e4caf2ba0775b23462b1afb))
 
 ## [3.2.0-rc.1](https://github.com/agrc/deq-spills/compare/v3.1.8-rc.2...v3.2.0-rc.1) (2026-12-09)
 
