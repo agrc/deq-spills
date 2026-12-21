@@ -2048,8 +2048,8 @@ packages:
     resolution: {integrity: sha512-7PnF4oN3CvZF23ADhA5wRaYEQpJ8qygSkbtTXWBeXWXmEVRXK+1ITciHWwHhsjv1TmW0MgacIv6hEi5pX5NQdA==}
     engines: {node: '>=10'}
 
-  install-artifact-from-github@1.6.0:
-    resolution: {integrity: sha512-wKsuzN8fy8QK7iEUqyWTQmvZ1QFGPn1xyl3/1iIIDthDjS7Hn9HoPwHlNakZirWbCsbad0lZMkr6Xfbpe1pUzw==}
+  install-artifact-from-github@1.8.1:
+    resolution: {integrity: sha512-lV8dRlR/3i6Tk4X9agaqhMRY6ScVU3YOuKse0VRnP9+rUWfImeCjo1TeAefXEauNVF3a8QgOb6jW3CZJetVopw==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -6249,7 +6249,7 @@ snapshots:
 
   ini@2.0.0: {}
 
-  install-artifact-from-github@1.6.0:
+  install-artifact-from-github@1.8.1:
     optional: true
 
   interpret@1.1.0: {}
@@ -7390,7 +7390,7 @@ snapshots:
 
   re2@1.24.1:
     dependencies:
-      install-artifact-from-github: 1.6.0
+      install-artifact-from-github: 1.8.1
       nan: 2.27.0
       node-gyp: 12.3.0
     optional: true
