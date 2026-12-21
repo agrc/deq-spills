@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0](https://github.com/agrc/deq-spills/compare/v3.2.0-rc.2...v3.2.0) (2026-12-21)
+
+
+### Features
+
+* trigger 3.2 release ([edc2762](https://github.com/agrc/deq-spills/commit/edc2762dcbe476499cbe0fe2f441353d28c638b7))
+
 ## [3.2.0-rc.2](https://github.com/agrc/deq-spills/compare/v3.2.0-rc.1...v3.2.0-rc.2) (2026-12-11)
 
 
